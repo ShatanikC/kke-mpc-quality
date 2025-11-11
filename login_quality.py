@@ -124,7 +124,7 @@ def in_process_and_final_testing_report():
                     st.session_state.remarks_df.at[0,column_2[i]]=input
                     st.session_state.step_3+=1
     if st.session_state.step_3>=(len(column)+len(column_2)):
-        if st.button('submit',key='submit'):
+        if st.button('submit',key='submit_ftr'):
             try:
                 st.session_state.df=pd.concat([st.session_state.in_process_and_final_testing_report_df,st.session_state.remarks_df],axis=1)
                 sheet.append_row(st.session_state.df.values.tolist()[0])
@@ -170,7 +170,7 @@ def pre_operation_checksheet():
                 st.session_state.pre_operation_checksheet_df.at[0,column[i]]=input
                 st.session_state.step_4+=1
     if st.session_state.step_4>=len(column):
-        if st.button('submit',key='submit'):
+        if st.button('submit',key='submit_poc'):
             try:
                 sheet.append_row(st.session_state.pre_operation_checksheet_df.values.tolist()[0])
                 time.sleep(2)
@@ -198,7 +198,7 @@ def login():
     with st.form(key='login_form'):
         email = st.text_input('Email ID', key='email')
         password = st.text_input('Password', type='password', key='password')
-        if st.form_submit_button('Submit', key='submit'):
+        if st.form_submit_button('Submit', key='submit_login'):
             if sign_in(email, password):
                 st.session_state.user_email = email
                 st.session_state.authenticated = True
@@ -215,4 +215,5 @@ if 'authenticated' not in st.session_state:
 if st.session_state.authenticated and st.session_state.user_email:
     main_app(st.session_state.user_email)
 else:
+
     login()
